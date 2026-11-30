@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SHIGAGO — High Fashion & Luxury Atelier. Designed and Tailored in New Delhi for a Global Clientele.">
+    <title>SHIGAGO | High Fashion Atelier & Global Store</title>
+    
+    <!-- Favicon: Red Dragon-S Monogram -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23E60023' d='M65 15 C45 10 30 25 35 40 C38 48 58 50 60 60 C62 72 40 82 25 72 C22 70 20 65 20 65 L10 70 C15 82 32 92 55 88 C75 84 82 62 75 48 C70 38 50 36 48 28 C46 20 60 18 68 22 Z'/><circle cx='60' cy='22' r='3' fill='%23E60023'/></svg>">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Plugins & Custom Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container bar-content">
+            <p class="ticker-text">COMPLIMENTARY EXPRESS GLOBAL SHIPPING ON ORDERS ABOVE $300 | PRIVATE FITTINGS AT CHANAKYAPURI ATELIER, NEW DELHI</p>
+            <div class="bar-selectors">
+                <select id="currency-select" aria-label="Currency Selector">
+                    <option value="USD">USD ($)</option>
+                    <option value="INR">INR (₹)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                </select>
+                <select id="lang-select" aria-label="Language Selector">
+                    <option value="EN">EN</option>
+                    <option value="FR">FR</option>
+                    <option value="HI">HI</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="container nav-wrapper">
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <!-- Brand Logo with S + Dragon Combination Monogram -->
+            <a href="index.html" class="brand-logo" aria-label="SHIGAGO Homepage">
+                <svg class="dragon-s-logo" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dragon-S Body Curve -->
+                    <path d="M72 22 C62 10 32 10 24 28 C18 42 30 52 56 58 C80 64 84 82 72 96 C58 110 24 104 12 86 L20 78 C30 92 56 96 66 86 C74 76 68 66 48 61 C26 55 10 44 16 24 C24 2 64 2 80 18 L72 22 Z" fill="url(#shigago-red-grad)"/>
+                    <!-- Dragon Head Crown / Eye Detail on Upper 'S' -->
+                    <path d="M78 12 C82 6 92 4 96 2 C92 10 88 16 82 20 Z" fill="#E60023"/>
+                    <circle cx="70" cy="18" r="2.5" fill="#FFFFFF"/>
+                    <!-- Dragon Flame Accent on Lower 'S' -->
+                    <path d="M12 86 C6 88 2 94 0 100 C6 96 12 94 18 90 Z" fill="#E60023"/>
+                    <defs>
+                        <linearGradient id="shigago-red-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FF1A35"/>
+                            <stop offset="100%" stop-color="#B3001B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="brand-text-group">
+                    <span class="brand-text">SHIGAGO</span>
+                    <span class="brand-subtext">HAUTE COUTURE</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+                    <li><a href="#collections" class="nav-link">Collections</a></li>
+                    <li><a href="#runway" class="nav-link">Runway</a></li>
+                    <li><a href="#store-visit" class="nav-link">Delhi Flagship</a></li>
+                    <li><a href="#brand-story" class="nav-link">Atelier</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nav Action Buttons -->
+            <div class="nav-actions">
+                <button class="action-btn" id="search-trigger" aria-label="Search Catalog">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="action-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#account" class="action-btn desktop-only" aria-label="Client Account">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                <a href="#wishlist" class="action-btn" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge">2</span>
+                </a>
+                <button class="action-btn cart-btn" id="cart-trigger" aria-label="Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-count">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Layer -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-modal">
+            <button class="close-search" id="close-search" aria-label="Close Search"><i class="fa-solid fa-xmark"></i></button>
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="global-search-input" placeholder="Search silk gowns, dragon tailored blazers, leather coats..." autocomplete="off">
+            </div>
+            <div class="search-suggestions">
+                <h4>POPULAR SEARCHES</h4>
+                <div class="tag-cloud">
+                    <span class="search-tag">Monogram S-Dragon Jacket</span>
+                    <span class="search-tag">Raw Silk Tuxedo</span>
+                    <span class="search-tag">Cashmere Trench</span>
+                    <span class="search-tag">Embroidered Corset</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="swiper heroSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide hero-slide slide-1">
+                        <div class="hero-overlay"></div>
+                        <div class="container hero-content" data-aos="fade-up">
+                            <span class="hero-subtitle">SPRING / SUMMER 2026</span>
+                            <h1 class="hero-title">THE S-DRAGON <br>CAPSULE</h1>
+                            <p class="hero-description">Precision tailoring fused with oriental mythology. Crafted in our Delhi Atelier for global fashion connoisseurs.</p>
+                            <div class="hero-cta-group">
+                                <a href="#new-arrivals" class="btn btn-primary">EXPLORE COLLECTION <i class="fa-solid fa-arrow-right"></i></a>
+                                <a href="#store-visit" class="btn btn-glass">BOOK PRIVATE FITTING</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide hero-slide slide-2">
+                        <div class="hero-overlay"></div>
+                        <div class="container hero-content">
+                            <span class="hero-subtitle">RUNWAY EXCLUSIVE</span>
+                            <h1 class="hero-title">OBSIDIAN & <br>IMPERIAL RED</h1>
+                            <p class="hero-description">Hand-woven silk silhouettes designed to command presence.</p>
+                            <div class="hero-cta-group">
+                                <a href="#collections" class="btn btn-primary">SHOP RUNWAY</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Curated Collections Grid -->
+        <section class="section-padding collections-section" id="collections">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="sub-heading">THE ATELIER SELECTIONS</span>
+                    <h2 class="main-heading">CURATED CATEGORIES</h2>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card" data-aos="zoom-in">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Women Haute Couture" loading="lazy">
+                        <div class="category-overlay">
+                            <h3>WOMEN'S COUTURE</h3>
+                            <a href="#" class="cat-link">DISCOVER LINE <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="category-card" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80" alt="Men Tailored Wear" loading="lazy">
+                        <div class="category-overlay">
+                            <h3>MEN'S TAILORED</h3>
+                            <a href="#" class="cat-link">DISCOVER LINE <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="category-card" data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" alt="S-Dragon Leather & Accessories" loading="lazy">
+                        <div class="category-overlay">
+                            <h3>LEATHER & SILK</h3>
+                            <a href="#" class="cat-link">DISCOVER LINE <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Showcase -->
+        <section class="section-padding products-section" id="new-arrivals">
+            <div class="container">
+                <div class="section-header-flex" data-aos="fade-up">
+                    <div>
+                        <span class="sub-heading">LIMITED EDITIONS</span>
+                        <h2 class="main-heading">NEW ARRIVALS</h2>
+                    </div>
+                    <div class="countdown-wrapper">
+                        <span>LIMITED DROP COUNTDOWN:</span>
+                        <div class="timer" id="drop-timer">12h : 45m : 18s</div>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <!-- Product Card 1 -->
+                    <div class="product-card" data-aos="fade-up">
+                        <div class="product-image-container">
+                            <span class="badge-tag new">LIMITED 20/50</span>
+                            <button class="wishlist-btn" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="SHIGAGO S-Dragon Leather Coat" class="primary-img" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=800&q=80" alt="Coat Back View" class="hover-img" loading="lazy">
+                            <div class="quick-actions">
+                                <button class="quick-btn"><i class="fa-regular fa-eye"></i> Quick View</button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">OUTERWEAR</span>
+                            <h3 class="product-title">S-Dragon Embroidered Trench</h3>
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span>(24 Reviews)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$1,450</span>
+                                <span class="old-price">$1,800</span>
+                            </div>
+                            <div class="card-btn-group">
+                                <button class="btn btn-outline add-cart-btn" onclick="addToCart(1)">ADD TO BAG</button>
+                                <button class="btn btn-primary buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="product-image-container">
+                            <span class="badge-tag hot">RUNWAY</span>
+                            <button class="wishlist-btn" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Silk Draped Gown" class="primary-img" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80" alt="Gown Detail View" class="hover-img" loading="lazy">
+                            <div class="quick-actions">
+                                <button class="quick-btn"><i class="fa-regular fa-eye"></i> Quick View</button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">WOMEN'S HAUTE COUTURE</span>
+                            <h3 class="product-title">Imperial Scarlet Silk Gown</h3>
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                <span>(18 Reviews)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$2,100</span>
+                            </div>
+                            <div class="card-btn-group">
+                                <button class="btn btn-outline add-cart-btn" onclick="addToCart(2)">ADD TO BAG</button>
+                                <button class="btn btn-primary buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="product-image-container">
+                            <span class="badge-tag new">NEW</span>
+                            <button class="wishlist-btn" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Velvet Tuxedo" class="primary-img" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Velvet Detail View" class="hover-img" loading="lazy">
+                            <div class="quick-actions">
+                                <button class="quick-btn"><i class="fa-regular fa-eye"></i> Quick View</button>
+                            </div>
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">TAILORED SUITS</span>
+                            <h3 class="product-title">Monarch Velvet Midnight Blazer</h3>
+                            <div class="product-rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                <span>(31 Reviews)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$1,290</span>
+                            </div>
+                            <div class="card-btn-group">
+                                <button class="btn btn-outline add-cart-btn" onclick="addToCart(3)">ADD TO BAG</button>
+                                <button class="btn btn-primary buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Heritage Section -->
+        <section class="section-padding brand-story-section" id="brand-story">
+            <div class="container grid-2-col align-center">
+                <div class="story-content" data-aos="fade-right">
+                    <span class="sub-heading">HERITAGE & CRAFTSMANSHIP</span>
+                    <h2 class="main-heading">THE S-DRAGON LEGACY</h2>
+                    <p class="story-text">
+                        SHIGAGO is built upon a philosophy of quiet power and uncompromising luxury. The signature **S-Dragon monogram** signifies the union of the brand's initial letter 'S' with the mythical Asian Dragon—symbolizing strength, transformation, and modern elegance.
+                    </p>
+                    <p class="story-text">
+                        Every piece is designed in New Delhi, combining hand-finished zardozi and silk work with sharp, structural European cuts.
+                    </p>
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Hand-Finished Detail</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Countries Shipped</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image-wrapper" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="SHIGAGO Delhi Atelier Studio" class="rounded-frame" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit Delhi Store Section -->
+        <section class="section-padding store-visit-section" id="store-visit">
+            <div class="container">
+                <div class="glass-panel store-card" data-aos="zoom-in">
+                    <div class="store-grid">
+                        <div class="store-info">
+                            <span class="badge-tag store">THE FLAGSHIP ATELIER</span>
+                            <h2>VISIT OUR DELHI STORE</h2>
+                            <p><i class="fa-solid fa-location-dot"></i> Chanakyapuri Diplomatic Enclave, New Delhi, Delhi 110021, India</p>
+                            <p><i class="fa-regular fa-clock"></i> Monday – Sunday: 10:30 AM – 8:30 PM IST</p>
+                            <p><i class="fa-solid fa-phone"></i> +91 (011) 4988 7700</p>
+                            <div class="store-actions">
+                                <a href="https://maps.google.com" target="_blank" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> GET DIRECTIONS</a>
+                                <a href="https://wa.me/9101149887700" target="_blank" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WHATSAPP CONCIERGE</a>
+                            </div>
+                        </div>
+                        <div class="store-map-preview">
+                            <iframe 
+                                title="SHIGAGO Delhi Store Map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.208460592789!2d77.19008931508173!3d28.59352298243306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2a449bf3009%3A0x8c78c7752762a5b!2sChanakyapuri%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" 
+                                width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Side Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>SHOPPING BAG (<span id="cart-drawer-count">1</span>)</h3>
+            <button class="close-cart" id="close-cart" aria-label="Close Bag"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-body">
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=200&q=80" alt="Jacket">
+                <div class="item-info">
+                    <h4>S-Dragon Embroidered Trench</h4>
+                    <p class="item-meta">Size: M | Color: Obsidian Red</p>
+                    <span class="item-price">$1,450</span>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="summary-row total">
+                <span>Subtotal</span>
+                <span>$1,450.00</span>
+            </div>
+            <button class="btn btn-primary btn-block">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-logo">
+                    <span class="brand-text">SHIGAGO</span>
+                </a>
+                <p>Ultra-luxury apparel, couture, and tailored streetwear created with precision at our atelier in New Delhi, India.</p>
+            </div>
+            <div class="footer-links">
+                <h4>ATELIER</h4>
+                <ul>
+                    <li><a href="#">S-Dragon Monogram Drop</a></li>
+                    <li><a href="#">Women's Runway</a></li>
+                    <li><a href="#">Men's Tailoring</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>CLIENT SERVICES</h4>
+                <ul>
+                    <li><a href="#">Private Fitting Appointment</a></li>
+                    <li><a href="#">Global Shipping & Returns</a></li>
+                    <li><a href="#">Authenticity Guarantee</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>NEW DELHI FLAGSHIP</h4>
+                <p>Plot 14, Chanakyapuri, New Delhi, 110021</p>
+                <p>concierge@shigago.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 SHIGAGO Luxury Fashion Ltd. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
