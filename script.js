@@ -3,30 +3,27 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize AOS Animations
-    AOS.init({
-        duration: 800,
-        once: true,
-        offset: 40
-    });
-
-    // Initialize Hero Swiper
-    const heroSwiper = new Swiper('.heroSwiper', {
-        loop: true,
-        effect: 'fade',
-        speed: 1000,
-        autoplay: { delay: 5000, disableOnInteraction: false },
-        pagination: { el: '.swiper-pagination', clickable: true },
-    });
+    // Initialize Hero Swiper (only when the CDN library is available)
+    if (typeof Swiper !== 'undefined') {
+        new Swiper('.heroSwiper', {
+            loop: true,
+            effect: 'fade',
+            speed: 1000,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+        });
+    }
 
     // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
-    themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        themeToggleBtn.querySelector('i').className = nextTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    });
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            themeToggleBtn.querySelector('i').className = nextTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        });
+    }
 
     // Cart Drawer Controls
     const cartTrigger = document.getElementById('cart-trigger');
@@ -34,34 +31,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartDrawer = document.getElementById('cart-drawer');
     const cartBackdrop = document.getElementById('cart-backdrop');
 
-    cartTrigger.addEventListener('click', () => {
-        cartDrawer.classList.add('active');
-        cartBackdrop.classList.add('active');
-    });
+    if (cartTrigger && cartDrawer && cartBackdrop) {
+        cartTrigger.addEventListener('click', () => {
+            cartDrawer.classList.add('active');
+            cartBackdrop.classList.add('active');
+        });
+    }
 
     const closeBag = () => {
-        cartDrawer.classList.remove('active');
-        cartBackdrop.classList.remove('active');
+        if (cartDrawer) cartDrawer.classList.remove('active');
+        if (cartBackdrop) cartBackdrop.classList.remove('active');
     };
 
-    closeCart.addEventListener('click', closeBag);
-    cartBackdrop.addEventListener('click', closeBag);
+    if (closeCart) closeCart.addEventListener('click', closeBag);
+    if (cartBackdrop) cartBackdrop.addEventListener('click', closeBag);
 
     // Global Search Modal
     const searchTrigger = document.getElementById('search-trigger');
     const closeSearch = document.getElementById('close-search');
     const searchOverlay = document.getElementById('search-overlay');
 
-    searchTrigger.addEventListener('click', () => searchOverlay.classList.add('active'));
-    closeSearch.addEventListener('click', () => searchOverlay.classList.remove('active'));
+    if (searchTrigger && searchOverlay) {
+        searchTrigger.addEventListener('click', () => searchOverlay.classList.add('active'));
+    }
+    if (closeSearch && searchOverlay) {
+        closeSearch.addEventListener('click', () => searchOverlay.classList.remove('active'));
+    }
 
     // Mobile Navigation Toggle
     const mobileToggle = document.getElementById('mobile-toggle');
     const navMenu = document.getElementById('nav-menu');
 
-    mobileToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-    });
+    if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    }
 });
 
 // Add to Cart Interactivity

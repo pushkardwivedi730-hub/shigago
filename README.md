@@ -41,7 +41,7 @@ store. It is a showcase/demo storefront — there is no backend, database or pay
 - **Curated collections** — women's couture, men's tailoring, leather & silk
 - **Product showcase** — hover image swap, ratings, pricing and limited-edition tags
 - **Limited-drop countdown** — drop timer display in the New Arrivals section
-- **Scroll-reveal animations** — powered by AOS
+- **Smooth UI transitions** — hover, fade and slide effects
 - **Brand heritage section** — the S-Dragon legacy and atelier craftsmanship
 - **Flagship store section** — Delhi address, embedded Google Map and WhatsApp concierge link
 - **Announcement bar** — currency and language selectors (UI only)
@@ -57,7 +57,6 @@ store. It is a showcase/demo storefront — there is no backend, database or pay
 | **CSS3** | Custom properties, Flexbox, Grid, responsive design, animations |
 | **JavaScript (ES6)** | DOM interaction, theme toggle, cart, search and navigation |
 | **Swiper 10** | Hero slider |
-| **AOS** | Scroll-reveal animations |
 | **Font Awesome 6.4** | Icons |
 | **Google Fonts** | Cinzel (headings) and Plus Jakarta Sans (body) |
 | **GitHub Pages** | Live hosting and deployment |
@@ -81,9 +80,9 @@ shigago/
 
 | File | Description |
 | --- | --- |
-| `index.html` | The complete single-page storefront: announcement bar, navigation, search overlay, hero slider, curated collections, new arrivals, brand heritage, flagship store, shopping bag drawer and footer. External libraries (Swiper, AOS, Font Awesome, Google Fonts) are loaded via CDN. |
+| `index.html` | The complete single-page storefront: announcement bar, navigation, search overlay, hero slider, curated collections, new arrivals, brand heritage, flagship store, shopping bag drawer and footer. External libraries (Swiper, Font Awesome, Google Fonts) are loaded via CDN. |
 | `style.css` | The full design system: brand colour variables, dark/light theme tokens, typography, layout grids, product cards, drawers, overlays, animations and responsive breakpoints. |
-| `script.js` | All front-end behaviour: initialises AOS and Swiper, handles the theme toggle, opens/closes the cart drawer and search overlay, toggles the mobile menu, and updates the cart counter with a toast notification. |
+| `script.js` | All front-end behaviour: initialises the hero slider (when Swiper is available), handles the theme toggle, opens/closes the cart drawer and search overlay, toggles the mobile menu, and updates the cart counter with a toast notification. |
 | `.gitignore` | Keeps dependencies, environment files, build output, logs, editor settings and OS junk files out of the repository. |
 | `README.md` | This documentation file. |
 
